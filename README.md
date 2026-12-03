@@ -93,10 +93,10 @@ then **Start a new case**.
 
 ## What it costs
 
-The AI host uses **your own OpenAI key, so OpenAI charges your account**. With the default model (`gpt-4o-mini`) one
-full game costs about **$[AVERAGE_COST_PER_GAME]** on average (measured over 20 games, see
+The AI host uses **your own OpenAI key, so OpenAI charges your account**. With the default model (`gpt-6-luna`) one
+full game costs about **$0.0007 (less than a tenth of a cent)** on average (measured over 20 games, see
 [`submission/cost_report.md`](submission/cost_report.md)). That is roughly
-**$[COST_OF_100_GAMES] for 100 games**. You can set a spending limit in your OpenAI account.
+**$0.07 for 100 games**. You can set a spending limit in your OpenAI account.
 
 ## Where your data is kept
 

@@ -16,7 +16,7 @@ def test_environment_variable_wins_over_settings_file(monkeypatch):
 
 
 def test_defaults_apply_when_nothing_is_set():
-    assert settings.get("OPENAI_MODEL") == "gpt-4o-mini"
+    assert settings.get("OPENAI_MODEL") == "gpt-6-luna"
     assert settings.get("OPENAI_API_KEY") is None
     with pytest.raises(settings.MissingKey):
         settings.openai_settings()

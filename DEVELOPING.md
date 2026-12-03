@@ -36,7 +36,7 @@ want to run against PostgreSQL or try password-reset mail. Run everything from t
    |---|---|
    | `Copy-Item .env.example .env` | `cp .env.example .env` |
 
-   Set `OPENAI_API_KEY=` to your key and `OPENAI_MODEL=` to a model (for example `gpt-4o-mini`).
+   Set `OPENAI_API_KEY=` to your key and `OPENAI_MODEL=` to a model (for example `gpt-6-luna`).
    Everything else is optional. Without a key in `.env`, the game's settings pop-up asks for one and saves it in
    `data/settings.json`.
 
@@ -102,12 +102,12 @@ a final correct guess. That is 20 moves and 19 paid model calls per game. It mea
 It is a developer tool and is not part of the installer.
 
 1. In `.env`, set the model and its prices in US dollars per **million** tokens, from
-   [OpenAI's pricing page](https://openai.com/api/pricing). For `gpt-4o-mini`:
+   [OpenAI's pricing page](https://openai.com/api/pricing). For `gpt-6-luna`:
 
    ```ini
-   OPENAI_MODEL=gpt-4o-mini
-   OPENAI_PRICE_INPUT_PER_M=0.15
-   OPENAI_PRICE_OUTPUT_PER_M=0.60
+   OPENAI_MODEL=gpt-6-luna
+   OPENAI_PRICE_INPUT_PER_M=0.10
+   OPENAI_PRICE_OUTPUT_PER_M=0.50
    ```
 
 2. Run it (the database doesn't need to be running). `--runs` is 1 to 100 games, default 20. It shows how many

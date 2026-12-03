@@ -30,7 +30,7 @@ KEYS = (
     "DATABASE_URL", "API_PORT",
     "MAIL_FROM", "MAIL_PASSWORD", "MAIL_HOST", "MAIL_PORT", "MAIL_SECURITY",
 )
-DEFAULTS = {"OPENAI_MODEL": "gpt-4o-mini", "API_PORT": "8401"}
+DEFAULTS = {"OPENAI_MODEL": "gpt-6-luna", "API_PORT": "8401"}
 # Template values that mean "not filled in yet"
 PLACEHOLDERS = {"sk-your-key-here", "sk-...", "your-key-here"}
 # Only these can be written by the pop-up (never the database address or anything else)

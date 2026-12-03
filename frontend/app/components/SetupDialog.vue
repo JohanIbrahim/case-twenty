@@ -24,7 +24,7 @@ const toast = useToast()
 
 const status = ref<Status | null>(null)
 const loadError = ref('')
-const form = reactive({ key: '', model: 'gpt-4o-mini', mailFrom: '', mailPassword: '', mailHost: '', mailPort: '' })
+const form = reactive({ key: '', model: 'gpt-6-luna', mailFrom: '', mailPassword: '', mailHost: '', mailPort: '' })
 const showKey = ref(false)
 const showAdvanced = ref(false)
 const otherProvider = ref(false)
@@ -56,7 +56,7 @@ async function load() {
     const s = await $fetch<Status>('/api/setup/status')
     status.value = s
     Object.assign(form, {
-      key: '', model: s.model || 'gpt-4o-mini', mailFrom: s.mailFrom ?? '', mailPassword: '',
+      key: '', model: s.model || 'gpt-6-luna', mailFrom: s.mailFrom ?? '', mailPassword: '',
       mailHost: s.mailHost ?? '', mailPort: s.mailPort ?? '',
     })
     otherProvider.value = !!s.mailHost
@@ -193,7 +193,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </button>
             <div v-if="showAdvanced">
               <label class="label" for="setup-model">Model</label>
-              <input id="setup-model" v-model="form.model" class="field font-mono" placeholder="gpt-4o-mini">
+              <input id="setup-model" v-model="form.model" class="field font-mono" placeholder="gpt-6-luna">
             </div>
           </section>
 
