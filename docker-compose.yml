@@ -1,0 +1,39 @@
+# Developers only (optional): a PostgreSQL database and a test mailbox.
+#   docker compose up -d --wait
+# Then in .env:
+#   DATABASE_URL=postgresql://postgres:postgres@localhost:5433/case_twenty
+#   MAIL_FROM=game@case-twenty.test   MAIL_HOST=localhost   MAIL_PORT=1025
+# Mail sent by the game shows up at http://localhost:8025
+# Without this file the game uses its built-in SQLite database, which is all players ever need.
+name: case-twenty-dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: case_twenty
+    ports:
+      - "127.0.0.1:5433:5432"        # 5433, so it doesn't clash with a PostgreSQL already installed on your PC
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d case_twenty"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"        # SMTP
+      - "127.0.0.1:8025:8025"        # web inbox
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

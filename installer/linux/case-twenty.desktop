@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Case Twenty
+GenericName=AI detective guessing game
+Comment=Ask the AI host yes/no questions and solve the case in 20 moves
+Exec=case-twenty
+Icon=case-twenty
+Terminal=true
+Categories=Game;LogicGame;
+Keywords=game;twenty;questions;detective;ai;

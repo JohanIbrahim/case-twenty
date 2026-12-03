@@ -1,0 +1,8 @@
+#!/bin/sh
+# Players' data lives in each user's own ~/.config/case-twenty and is kept (default: don't remove data).
+# To remove it too:  rm -rf ~/.config/case-twenty
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  echo "Case Twenty removed. Your data was kept in ~/.config/case-twenty (delete that folder to remove it)."
+fi
+exit 0

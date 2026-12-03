@@ -1,0 +1,37 @@
+# ── Secrets: never commit ──
+.env
+.env.*
+!.env.example
+settings.json
+
+# ── Python ──
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ── Report output (copy the files you submit into submission/) ──
+reports/
+
+# ── Local game data when running from source (SQLite database, settings) ──
+data/
+
+# ── Node / Nuxt ──
+node_modules/
+.nuxt/
+.output/
+.data/
+
+# ── Installer builds (attach installers to a GitHub Release, never commit them) ──
+build/
+dist/
+frontend/dist
+*.spec.bak
+
+# ── Editors / OS ──
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

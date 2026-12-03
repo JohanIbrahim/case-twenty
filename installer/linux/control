@@ -1,0 +1,13 @@
+Package: case-twenty
+Version: @VERSION@
+Section: games
+Priority: optional
+Architecture: amd64
+Installed-Size: @SIZE@
+Depends: xdg-utils
+Recommends: gnome-terminal | x-terminal-emulator
+Maintainer: Case Twenty <noreply@example.com>
+Homepage: https://github.com/JohanIbrahim/case-twenty
+Description: Case Twenty - an AI detective guessing game
+ An AI host thinks of a secret and you have 20 moves to work out what it is.
+ Runs on your own computer; you bring your own OpenAI API key.
