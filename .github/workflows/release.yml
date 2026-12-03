@@ -40,6 +40,7 @@ jobs:
         shell: pwsh
         run: |
           $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0.0-dev" }
+          $env:PYTHON = "python"   # setup-python put 3.12 first on PATH
           ./installer/build_windows.ps1 -Version $version
       - uses: actions/upload-artifact@v4
         with: { name: windows-installer, path: dist/*.exe, if-no-files-found: error }
@@ -59,7 +60,8 @@ jobs:
           PYTHON=python bash installer/build_linux.sh "$VERSION"
       - name: Smoke test the package
         run: |
-          sudo apt-get install -y ./dist/*.deb
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ./dist/*.deb
           CASE_TWENTY_NO_BROWSER=1 timeout 20 case-twenty > launch.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8401/api/health && break; sleep 1; done
           curl -fsS http://127.0.0.1:8401/ | grep -qi "<html"

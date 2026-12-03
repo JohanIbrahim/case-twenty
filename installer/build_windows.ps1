@@ -11,8 +11,15 @@ function Run($exe, [string[]]$arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$exe $($arguments -join ' ') failed (exit code $LASTEXITCODE)" }
 }
 
-$python = if (Get-Command py -ErrorAction SilentlyContinue) { "py" } else { "python" }
-$pyArgs = if ($python -eq "py") { @("-3.12") } else { @() }
+# Which Python: $env:PYTHON if set (CI sets it), else the py launcher's 3.12 if that really works, else python.
+$python = "python"; $pyArgs = @()
+if ($env:PYTHON) {
+    $python = $env:PYTHON
+} elseif (Get-Command py -ErrorAction SilentlyContinue) {
+    & py -3.12 -c "import sys" 2>$null
+    if ($LASTEXITCODE -eq 0) { $python = "py"; $pyArgs = @("-3.12") }
+}
+Write-Host "Using Python: $python $($pyArgs -join ' ')"
 
 Write-Host "==> 1/4 Building the page (nuxt generate)" -ForegroundColor Cyan
 Push-Location frontend
