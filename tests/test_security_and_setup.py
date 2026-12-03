@@ -9,6 +9,11 @@ def test_requests_for_other_hosts_are_refused(client):
     assert client.get("/api/health").status_code == 200
 
 
+def test_no_api_docs_or_unknown_api_paths(client):
+    for path in ("/api/docs", "/api/openapi.json", "/api/redoc", "/api/nope"):
+        assert client.get(path).status_code == 404, path
+
+
 def test_writes_from_another_website_are_refused(client):
     r = client.post("/api/auth/login", json={"email": "a@b.co", "password": "x"},
                     headers={"origin": "https://evil.example.com"})

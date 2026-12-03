@@ -60,7 +60,7 @@ want to run against PostgreSQL or try password-reset mail. Run everything from t
    | `py -3.12 -m venv .venv` | `python3.12 -m venv .venv` |
    | `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` | `.venv/bin/python -m pip install -r requirements.txt` |
 
-4. **Terminal 1: start the backend** (http://127.0.0.1:8401, API docs at http://127.0.0.1:8401/api/docs)
+4. **Terminal 1: start the backend** (http://127.0.0.1:8401; the endpoints are listed in ARCHITECTURE.md)
 
    | Windows (PowerShell) | Linux |
    |---|---|

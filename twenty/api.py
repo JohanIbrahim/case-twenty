@@ -35,8 +35,8 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title=settings.APP_NAME, lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json",
-              redoc_url=None)
+# No Swagger/OpenAPI pages: only the routes below answer, everything else under /api is 404.
+app = FastAPI(title=settings.APP_NAME, lifespan=lifespan, docs_url=None, openapi_url=None, redoc_url=None)
 
 
 # ── errors → JSON {detail, code} ────────────────────────────────────────────
